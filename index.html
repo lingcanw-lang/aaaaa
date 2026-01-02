@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>痔向遠大：全方位預防衛教手冊</title>
+    <style>
+        :root { --primary: #2c5282; --secondary: #edf2f7; --accent: #48bb78; --danger: #e53e3e; }
+        body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; background: #f7fafc; margin: 0; padding: 15px; color: #2d3748; }
+        .container { max-width: 500px; margin: auto; }
+        .card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        h1 { text-align: center; color: var(--primary); margin-bottom: 5px; }
+        h2 { font-size: 1.1rem; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 10px; margin-top: 0; }
+        
+        /* 功能按鈕與介面 */
+        .btn { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1rem; }
+        .stats-grid { display: flex; justify-content: space-around; gap: 10px; margin: 15px 0; }
+        .stat-item { background: var(--secondary); padding: 10px; border-radius: 10px; text-align: center; flex: 1; }
+        #timer { font-size: 2.5rem; font-weight: bold; text-align: center; color: var(--danger); margin: 10px 0; }
+        
+        /* AI 對話框 */
+        #chat-box { height: 180px; overflow-y: auto; background: #f8f9fa; border: 1px solid #eee; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+        .msg { margin-bottom: 8px; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; max-width: 85%; }
+        .ai-msg { background: #e2e8f0; align-self: flex-start; }
+        .user-msg { background: var(--primary); color: white; margin-left: auto; }
+        .input-group { display: flex; gap: 5px; }
+        input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+
+        /* 知識區樣式 */
+        .info-box { font-size: 0.95rem; line-height: 1.6; }
+        .highlight { color: var(--danger); font-weight: bold; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍑 痔向遠大</h1>
+    <p style="text-align: center; font-size: 0.8rem; color: #718096; margin-top: -5px;">預防勝於治療，從生活點滴開始</p>
+
+    <div class="card">
+        <h2>📊 今日健康達標度</h2>
+        <div class="stats-grid">
+            <div class="stat-item">💧 水分 (杯)<br><b id="w-val">0</b>/8<br><button class="btn" style="margin-top:5px; padding:2px;" onclick="add('w-val')">+</button></div>
+            <div class="stat-item">🥗 纖維 (份)<br><b id="v-val">0</b>/5<br><button class="btn" style="margin-top:5px; padding:2px;" onclick="add('v-val')">+</button></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>⏱️ 如廁時間守護</h2>
+        <div id="timer">00:00</div>
+        <button id="timerBtn" class="btn" onclick="toggleTimer()">開始如廁</button>
+        <p style="font-size: 0.8rem; color: #a0aec0; text-align: center; margin-top: 8px;">* 提醒：放下手機，專心如廁！</p>
+    </div>
+
+    <div class="card">
+        <h2>🤖 AI 快速諮詢</h2>
+        <div id="chat-box" style="display: flex; flex-direction: column;">
+            <div class="msg ai-msg">您好！我是您的腸道健康小助手。</div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="userInput" placeholder="例如：便秘怎麼辦？">
+            <button class="btn" style="width: 80px;" onclick="askAI()">提問</button>
+        </div>
+    </div>
+
+    <div class="card info-box">
+        <h2>📚 預防核心知識</h2>
+        
+        <p><b>1. 黃金 35 度角：</b> 如廁時腳踏小凳子，讓直腸呈直線，減少用力排便的壓力。</p>
+        <p><b>2. 高纖飲食清單：</b></p>
+        <ul>
+            <li>全穀類：糙米、燕麥。</li>
+            <li>水果：<span class="highlight">火龍果、奇異果</span> (效果最佳)。</li>
+            <li>蔬菜：木耳、花椰菜、秋葵。</li>
+        </ul>
+        <p><b>3. 溫水坐浴：</b> 每日 2-3 次，水溫約 38°C，每次 10 分鐘，可幫助括約肌放鬆。</p>
+    </div>
+
+    <div class="card" style="border: 2px solid var(--danger);">
+        <h2 style="color: var(--danger);">🚨 醫師警示燈</h2>
+        <p>若出現以下狀況，請儘速就醫：</p>
+        <ul>
+            <li>無痛性鮮紅噴射狀出血。</li>
+            <li>肛門出現不明腫塊或劇痛。</li>
+            <li>排便習慣突然改變 (如：變細)。</li>
+        </ul>
+    </div>
+
+    <p style="font-size: 0.7rem; color: #a0aec0; text-align: center;">© 2024 痔向遠大衛教程式 | 僅供參考，不具醫療診斷效力</p>
+</div>
+
+<script>
+    // 生活紀錄
+    function add(id) {
+        let el = document.getElementById(id);
+        el.innerText = parseInt(el.innerText) + 1;
+    }
+
+    // 計時器
+    let time = 0;
+    let timerId = null;
+    function toggleTimer() {
+        const btn = document.getElementById('timerBtn');
+        if (!timerId) {
+            timerId = setInterval(() => {
+                time++;
+                let m = Math.floor(time/60).toString().padStart(2,'0');
+                let s = (time%60).toString().padStart(2,'0');
+                document.getElementById('timer').innerText = `${m}:${s}`;
+                if(time === 600) alert("時間過長，請起身活動！");
+            }, 1000);
+            btn.innerText = "完成如廁 (重設計時)";
+            btn.style.background = "#e53e3e";
+        } else {
+            clearInterval(timerId);
+            timerId = null; time = 0;
+            document.getElementById('timer').innerText = "00:00";
+            btn.innerText = "開始如廁";
+            btn.style.background = "#2c5282";
+        }
+    }
+
+    // AI 模擬 (可後續擴充 API)
+    function askAI() {
+        const input = document.getElementById('userInput');
+        const box = document.getElementById('chat-box');
+        if(!input.value) return;
+        
+        let userMsg = document.createElement('div');
+        userMsg.className = "msg user-msg";
+        userMsg.innerText = input.value;
+        box.appendChild(userMsg);
+        
+        let q = input.value;
+        input.value = "";
+        
+        setTimeout(() => {
+            let aiMsg = document.createElement('div');
+            aiMsg.className = "msg ai-msg";
+            aiMsg.innerText = "關於「" + q + "」，建議優先調整飲水與纖維攝取，並避免久坐。若有出血，請務必諮詢大腸直腸外科醫師。";
+            box.appendChild(aiMsg);
+            box.scrollTop = box.scrollHeight;
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
